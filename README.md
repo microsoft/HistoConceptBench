@@ -208,10 +208,12 @@ The quickstart above only needs uv. For development, the repository additionally
 - `lefthook` to install git hooks (`lefthook.yaml`): pre-commit checks (including the ruff
   formatter and linter, and a check that `uv.lock` is up to date) and a `uv sync` after checkouts.
 
-To set up the development environment:
+To set up the development environment (the activation command below is for Bash; use `zsh`
+instead for Zsh):
 
 ```bash
 make mise   # install mise and the tools from mise.toml
+eval "$("$HOME/.local/bin/mise" activate bash)"
 just env    # install the tools, the git hooks, and the project dependencies
 ```
 

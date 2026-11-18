@@ -1,3 +1,3 @@
 mise:
-	curl https://mise.jdx.dev/install.sh | sh
-	mise install
+	curl -fsSL https://mise.jdx.dev/install.sh | sh
+	"$(HOME)/.local/bin/mise" install
