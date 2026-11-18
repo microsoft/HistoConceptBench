@@ -1,0 +1,32 @@
+# Configuration for the benchmark patch extraction (histoconceptbench.extract_patches).
+# Any value can be overridden from the command line, e.g. 'datasets=[breast]'.
+
+# Folder with the published benchmark metadata (benchmark_samples_{dataset}.csv).
+benchmark_dir: ???
+
+# Folder with the downloaded TCGA slides: {file_id}/{wsi_id}.svs (layout of the GDC Data
+# Transfer Tool) or {wsi_id}.svs; slides not found there are searched recursively (slow).
+slide_dir: ???
+
+# Output folder for the patches: {dataset}/{wsi_id}_{x}_{y}.png. Use the same folder as
+# patches_dir when running the benchmark.
+patches_dir: ???
+
+datasets: [breast, lung, brain, renal]
+
+# Worker processes (one slide per task). null = all CPUs available to the process
+# (e.g. the CPUs of a SLURM allocation).
+num_workers: null
+
+# Only process the first N slides (for quick tests). null = all slides.
+max_slides: null
+
+# ---------------------------------------------------------------------------
+# Hydra: keep run logs next to the patches and don't change the working directory.
+# ---------------------------------------------------------------------------
+
+hydra:
+  run:
+    dir: ${patches_dir}/hydra/${now:%Y-%m-%d_%H-%M-%S}
+  job:
+    chdir: false

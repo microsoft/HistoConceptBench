@@ -1,0 +1,39 @@
+name: Set up mise-en-place
+description: |
+  Installs mise-en-place and the tools declared in the repository's
+  mise configuration. This is a drop-in replacement for `jdx/mise-action`,
+  written as a manual install so that it complies with enterprise allowlist
+  policies that only admit GitHub-owned and verified-creator Marketplace
+  actions.
+
+runs:
+  using: "composite"
+  steps:
+    - name: Cache mise tool installs
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: |
+          ~/.local/share/mise
+          ~/.cache/mise
+        key: mise-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/mise.toml', '**/.mise.toml', '**/.tool-versions') }}
+        restore-keys: |
+          mise-${{ runner.os }}-${{ runner.arch }}-
+
+    - name: Install mise
+      shell: bash
+      run: |
+        set -euo pipefail
+        if ! command -v mise >/dev/null 2>&1; then
+          curl -fsSL https://mise.run | sh
+        fi
+        echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+        echo "$HOME/.local/share/mise/shims" >> "$GITHUB_PATH"
+        # Make mise non-interactive and reproducible in CI.
+        echo "MISE_YES=1" >> "$GITHUB_ENV"
+        echo "MISE_TRUSTED_CONFIG_PATHS=$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+
+    - name: Install tools from mise config
+      shell: bash
+      run: |
+        set -euo pipefail
+        "$HOME/.local/bin/mise" install

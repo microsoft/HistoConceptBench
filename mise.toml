@@ -1,0 +1,10 @@
+[tools]
+just = "latest"
+lefthook = "latest"
+uv = "0.12.4"
+
+[settings]
+idiomatic_version_file_enable_tools = []
+
+[env]
+UV_PROJECT_ENVIRONMENT = "{{ xdg_cache_home }}/uv/venvs/{{ config_root | basename }}/.venv"

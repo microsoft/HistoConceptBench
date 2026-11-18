@@ -1,0 +1,116 @@
+# HistoConceptBench — Transparency Note
+
+## What is HistoConceptBench?
+
+HistoConceptBench is a research benchmark for evaluating **histomorphological concept
+prediction** of pathology models: does a model assign high activation scores to the
+morphological concepts (e.g. "fibrosis", "mitoses", "necrosis") that are present in
+histopathology image patches, and low activation scores to concepts that are not?
+
+The benchmark consists of:
+
+- **Benchmark annotations**, hosted on
+  [Hugging Face](https://huggingface.co/datasets/microsoft/HistoConceptBench): for four datasets
+  (breast, lung, brain, renal) of TCGA patches from PathGen-1.6M, 200 positive and 200 negative
+  patches per target concept group, a concept bank of 989 concepts organized into 605 groups of
+  synonymous concepts, and pairs of biologically related concept groups. No images are
+  distributed.
+- **This code repository**, which provides
+  - patch extraction from the publicly available TCGA whole-slide images,
+  - a plugin interface to compute concept activation scores with any model, including an example for the
+    PathGen-CLIP-L vision-language model, and
+  - the evaluation: per target concept group, the concept prediction score (AUROC) of every
+    concept for separating positive from negative samples, summarized into the metrics Target
+    Concept AUROC, Number of Implausible Concepts, and Margin@10.
+
+## Intended uses
+
+HistoConceptBench is intended for **research use only** by computational pathology and
+biomedical machine learning researchers, specifically for:
+
+- Evaluating and comparing how well concept prediction models (e.g. vision-language models,
+  sparse concept decompositions, or finetuned concept prediction heads) recognize
+  histomorphological concepts.
+- Studying failure modes of concept prediction, such as co-activation of implausible concepts,
+  across tissues and concepts.
+
+Users are expected to be domain experts capable of critically evaluating the results before
+drawing scientific conclusions.
+
+## Out-of-scope uses
+
+- **Clinical decision support or diagnostic use.** Neither the benchmark nor results obtained
+  with it establish the clinical validity or safety of a model. They must not be used to guide
+  patient diagnosis, triage, or treatment.
+- **Use as training data.** The annotations are designed as a held-out evaluation set. Training
+  or tuning models on them, or on other data of the benchmark patients, invalidates the
+  benchmark results.
+- **Patient identification or population-level conclusions.** The benchmark is not designed for
+  identifying patients, estimating disease prevalence, or drawing clinical conclusions about
+  populations.
+- **Non-pathology domains.** The concept bank and annotations are specific to histopathology.
+
+## How to get started
+
+See the [README](README.md) for installation, data download, patch extraction, evaluating your
+own model, and interpreting the results.
+
+## Evaluation
+
+The benchmark labels were generated automatically from the PathGen captions of the patches, by
+an NLP pipeline, text-embedding matching with PathGen-CLIP-L, and LLM-based verification and
+filtering (GPT-5.2), as described in the
+[dataset card](https://huggingface.co/datasets/microsoft/HistoConceptBench). They were not
+annotated by pathologists. The evaluation metrics are based on concept prediction scores
+(AUROCs), which only depend on the ranking of a model's activation scores across patches.
+
+## Limitations
+
+- **Label noise:** The labels are derived from automatically generated captions. Visible
+  features may be missing from captions (so negatives are not proof of absence), and caption
+  statements, concept matches, and LLM judgments can be wrong. Results should be interpreted as
+  agreement with these labels, not with an expert ground truth.
+- **Limited coverage:** The benchmark covers four tissue types from TCGA (with the brain dataset
+  covering lower-grade gliomas only) and frequent, tissue-relevant concepts. Results may not
+  transfer to other tissues, institutions, scanners, staining protocols, patient populations, or
+  rare findings.
+- **Training data overlap:** All benchmark patches and captions are part of PathGen-1.6M, and the
+  images are public TCGA data. Models trained on PathGen-1.6M (such as PathGen-CLIP) or on TCGA
+  may have seen the benchmark images, which can inflate their results.
+- **Balanced sampling:** The 200/200 positive/negative sampling does not reflect real-world
+  concept prevalence.
+- **Concept prediction scores are proxies** for model behavior and do not constitute
+  ground-truth explanations of biological mechanisms.
+
+## Best practices
+
+- Report results per dataset (and, where relevant, per concept), together with the benchmark
+  version and the aggregation method.
+- Disclose whether a model was trained on PathGen-1.6M, TCGA, or other data that may overlap with
+  the benchmark, and exclude the benchmark slides and patients from any training data.
+- Do not treat caption-derived negatives as proof of visual absence; validate important
+  findings with qualified experts.
+- Obtain the TCGA images and PathGen data in compliance with their respective access conditions
+  and data use policies.
+
+## LICENSE
+
+Nothing disclosed here, including the Out-of-scope uses section, should be interpreted as or
+deemed a restriction or modification to the license under which the code is released (MIT).
+
+## Trademarks
+
+This project may contain trademarks or logos for projects, products, or services.
+Authorised use of Microsoft trademarks or logos is subject to and must follow
+[Microsoft's Trademark & Brand Guidelines](https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks).
+Use of Microsoft trademarks or logos in modified versions of this project must not
+cause confusion or imply Microsoft sponsorship. Any use of third-party trademarks
+or logos is subject to those third parties' policies.
+
+## Contact
+
+This work was carried out by the Biomedical Imaging team at
+[Microsoft Research](https://www.microsoft.com/en-us/research/). We welcome
+feedback and collaboration. If you have suggestions, questions, or observe
+unexpected behaviour, please open an issue on GitHub or contact us at
+[BioMedicalImaging@microsoft.com](mailto:BioMedicalImaging@microsoft.com).
