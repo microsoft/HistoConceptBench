@@ -1,0 +1,14 @@
+pre-commit:
+  parallel: true
+  commands:
+    pre_commit_run:
+      run: uvx pre-commit run
+    format_and_lint:
+      glob: "*.py"
+      run: just format lint
+      stage_fixed: true
+
+post-checkout:
+  jobs:
+    - name: Sync Python environment
+      run: uv sync

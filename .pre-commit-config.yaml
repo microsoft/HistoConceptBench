@@ -1,0 +1,13 @@
+repos:
+- repo: https://github.com/pre-commit/pre-commit-hooks
+  rev: v5.0.0
+  hooks:
+  - id: check-added-large-files
+    args: ["--maxkb", "10240"]
+
+- repo: https://github.com/astral-sh/uv-pre-commit
+  rev: 0.12.4
+  hooks:
+    - id: uv-lock
+      name: Update uv.lock
+      files: ^(uv\.lock|pyproject\.toml|\.python-version)$

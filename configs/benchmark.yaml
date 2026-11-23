@@ -1,0 +1,70 @@
+# Configuration for the concept benchmark (histoconceptbench.run).
+# Any value can be overridden from the command line, e.g. 'datasets=[breast]'.
+
+# ---------------------------------------------------------------------------
+# Paths (required)
+# ---------------------------------------------------------------------------
+
+# Folder with the published benchmark metadata: benchmark_samples_{dataset}.csv,
+# related_concepts_{dataset}.json, concept_groups.json, and the concept bank.
+benchmark_dir: ???
+
+# Folder with the extracted benchmark patches: {dataset}/{wsi_id}_{x}_{y}.png.
+patches_dir: ???
+
+# Results folder: {dataset}/auroc_matrix_{model}.npz, {dataset}/summary_auroc_{model}.csv,
+# {dataset}/embeddings/{model}.npz (if save_embeddings), and summary_overall.csv.
+output_dir: ???
+
+# Concept bank file name inside benchmark_dir.
+concept_bank_file: concept_bank_quilt1m_filtered_989.json
+
+# ---------------------------------------------------------------------------
+# What to evaluate
+# ---------------------------------------------------------------------------
+
+datasets: [breast, lung, brain, renal]
+
+# Named concept models. Each entry is instantiated with Hydra (_target_ = import path of
+# a ConceptModel subclass; all other keys are passed to its constructor). The entry name
+# is used in the output file names.
+models:
+  dummy:
+    _target_: histoconceptbench.concept_models.dummy.DummyConceptModel
+    batch_size: 256
+  # pathgen_clip_l:
+  #   _target_: histoconceptbench.concept_models.pathgen_clip.PathGenCLIPConceptModel
+  #   batch_size: 128
+  #   checkpoint_path: null  # null -> download pathgen-clip-l.pt from the Hugging Face Hub
+
+# ---------------------------------------------------------------------------
+# Metrics
+# ---------------------------------------------------------------------------
+
+# AUROC above which a concept counts as "predicted": num_implausible_concepts_{threshold}
+# counts implausible concepts above it (column name in percent, e.g. 0.65 -> ..._65).
+min_auroc_threshold: 0.65
+
+# k values for the margin_at_{k} columns: target_concept_auroc minus the mean AUROC of
+# the top-k implausible concepts.
+margin_ks: [10]
+
+# ---------------------------------------------------------------------------
+# Compute
+# ---------------------------------------------------------------------------
+
+device: auto  # "auto" selects cuda if available, otherwise cpu
+num_workers: 8  # DataLoader workers for patch loading + ConceptModel.preprocess
+
+# Save the models' patch representations to {dataset}/embeddings/{model}.npz.
+save_embeddings: false
+
+# ---------------------------------------------------------------------------
+# Hydra: keep run logs/configs inside output_dir and don't change the working directory.
+# ---------------------------------------------------------------------------
+
+hydra:
+  run:
+    dir: ${output_dir}/hydra/${now:%Y-%m-%d_%H-%M-%S}
+  job:
+    chdir: false
