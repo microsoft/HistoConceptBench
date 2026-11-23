@@ -229,6 +229,7 @@ If you use HistoConceptBench, please cite:
 > Eric Zimmermann, Kristen Severson, Drew Williamson, Stephanie Hyland, Tristan Lazard, Kenza
 > Bouzid. *Evaluating and Improving Concept Prediction Models for Histopathological Discovery.*
 > NeurIPS 2026 Workshop XAI4Science: Knowledge Discovery and Trust through Interpretable
+> NeurIPS 2026 Workshop AIDaR: AI Data Readiness for Scientific Discovery
 > Foundation Models, 2026.
 
 **TODO: BibTeX and link.**
