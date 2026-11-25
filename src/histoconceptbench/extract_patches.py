@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Extract the benchmark patches from locally downloaded TCGA whole-slide images.
 
 The benchmark metadata only references patches by slide and position. This script

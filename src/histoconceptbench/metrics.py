@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Concept prediction scores (AUROC matrix) and per-target-concept summary metrics.
 
 For every target concept group of a dataset, every concept in the concept bank gets a

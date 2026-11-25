@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """PathGen-CLIP-L concept model: image-text cosine similarity in the CLIP embedding space.
 
 PathGen-CLIP-L (Sun et al., 2024, https://huggingface.co/jamessyx/PathGen-CLIP-L) is an

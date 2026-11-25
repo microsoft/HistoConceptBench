@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Run the concept benchmark: evaluate one or more concept models on one or more datasets.
 
 For every configured model (a :class:`~.concept_models.ConceptModel` plugin) and every

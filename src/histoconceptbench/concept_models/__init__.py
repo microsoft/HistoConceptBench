@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Concept model plugins: the :class:`ConceptModel` interface and its implementations.
 
 Add a new model as a separate module in this package (see :mod:`.base` for the interface
