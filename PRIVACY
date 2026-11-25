@@ -1,0 +1,34 @@
+HistoConceptBench privacy and network use
+
+The benchmark code in this repository does not implement telemetry collection or
+send benchmark inputs, predictions, embeddings, or results to Microsoft.
+Patch extraction and evaluation read local files and write results and logs locally.
+Logs and Hydra configuration snapshots can contain local paths and configuration
+values; review them before sharing.
+
+External downloads and dependencies
+
+The documented metadata download uses Hugging Face. The PathGen-CLIP-L plugin also
+downloads its checkpoint from Hugging Face when checkpoint_path is not supplied.
+These requests disclose normal request information to the hosting service and
+are subject to that service's privacy policy:
+https://huggingface.co/privacy
+
+Hugging Face libraries can collect telemetry under their own policies. To disable
+Hugging Face telemetry, set this variable before starting Python or the hf CLI:
+
+    export HF_HUB_DISABLE_TELEMETRY=1
+
+This setting does not disable downloads or all network requests. See the upstream
+documentation for telemetry and offline controls:
+https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables
+
+Once dependencies and required files are available locally, the dummy benchmark
+and patch extraction do not require downloads. For the PathGen-CLIP-L plugin,
+supply a local checkpoint_path and ensure any other required model/tokenizer
+assets are cached before using Hugging Face offline mode (HF_HUB_OFFLINE=1).
+Custom model plugins may have additional network or data collection behavior;
+review them separately.
+
+Microsoft's privacy statement:
+https://go.microsoft.com/fwlink/?LinkID=824704

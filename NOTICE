@@ -1,0 +1,54 @@
+## HistoConceptBench Third-party software and external resources
+
+The source repository does not vendor third-party libraries or pre-built binaries.
+Runtime dependencies are installed separately using pyproject.toml and uv.lock;
+their licenses and notices remain applicable and are not replaced by this
+project's MIT license.
+
+Direct runtime dependency overview (not a complete transitive dependency or
+binary redistribution notice):
+
+- PyTorch (torch): tensor operations and model inference.
+  https://github.com/pytorch/pytorch
+  Primary license: BSD-3-Clause; distributions include additional licensed components.
+- NumPy: numerical arrays.
+  https://github.com/numpy/numpy
+  Primary license: BSD-3-Clause; distributions include additional licensed components.
+- pandas: tabular benchmark metadata and results.
+  https://github.com/pandas-dev/pandas
+  License: BSD-3-Clause.
+- Pillow: patch image reading and writing.
+  https://github.com/python-pillow/Pillow
+  License: MIT-CMU.
+- SciPy: rank-based AUROC computation.
+  https://github.com/scipy/scipy
+  Primary license: BSD-3-Clause; distributions include additional licensed components.
+- Hydra (hydra-core): command-line configuration and model instantiation.
+  https://github.com/facebookresearch/hydra
+  License: MIT.
+- OmegaConf: configuration objects.
+  https://github.com/omry/omegaconf
+  License: BSD-3-Clause.
+- OpenCLIP (open-clip-torch): PathGen-CLIP-L architecture, preprocessing, and tokenization.
+  https://github.com/mlfoundations/open_clip
+  License: MIT.
+- huggingface-hub: metadata and checkpoint downloads.
+  https://github.com/huggingface/huggingface_hub
+  License: Apache-2.0.
+- openslide-python: whole-slide image reading through OpenSlide.
+  https://github.com/openslide/openslide-python
+  Primary license: LGPL-2.1-only; distributions include additional licensed components.
+- openslide-bin: separately installed native OpenSlide library.
+  https://github.com/openslide/openslide-bin
+  Primary license: LGPL-2.1-only; distributions include additional licensed components.
+
+The complete license texts, copyright notices, and any bundled-component notices
+are supplied by the respective dependency distributions. This overview does not
+authorize redistributing those distributions without satisfying their terms.
+Development tools and transitive dependencies are not inventoried here.
+
+Datasets and model weights are not included in this source repository. PathGen,
+TCGA slides, and PathGen-CLIP-L checkpoints are obtained separately and remain
+subject to their respective licenses and access conditions. See README.md and
+https://huggingface.co/datasets/microsoft/HistoConceptBench for sources, citations,
+and data access information.
