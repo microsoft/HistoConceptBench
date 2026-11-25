@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Loading of the published benchmark metadata and the extracted benchmark patches.
 
 Expected layout (metadata as published with the benchmark; patches as written by the

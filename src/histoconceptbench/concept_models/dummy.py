@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Dummy concept model for testing the benchmark pipeline without a real model."""
 
 from __future__ import annotations

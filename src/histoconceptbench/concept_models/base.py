@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """User plugin interface: compute concept activation scores for benchmark patches.
 
 To evaluate a model on the benchmark, subclass :class:`ConceptModel` (typically in a new

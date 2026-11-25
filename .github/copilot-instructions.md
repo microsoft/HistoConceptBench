@@ -30,6 +30,9 @@ The supported configurations are `configs/benchmark.yaml` and
 - Use `pathlib.Path` for all file path handling.
 - Write small functions with proper type annotations.
 - Follow the existing code style of the project.
+- Include the Microsoft copyright and MIT license header at the top of Python source
+  files. Preserve third-party license notices and update `NOTICE` when incorporating
+  third-party code.
 - Before pushing, run `just format` and `just lint` to fix formatting and linting
   errors, then `just types` to check for type errors. Only use
   `# pyright: ignore[<error-category>]` if there is no other resolution.
