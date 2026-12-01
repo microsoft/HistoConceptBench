@@ -64,6 +64,18 @@ filtering (GPT-5.2), as described in the
 annotated by pathologists. The evaluation metrics are based on concept prediction scores
 (AUROCs), which only depend on the ranking of a model's activation scores across patches.
 
+### Model evaluation and results
+
+The released code supports evaluation of user-supplied concept models and includes a
+PathGen-CLIP-L integration. The dummy model is a deterministic software-testing aid, not a
+scientific baseline or evidence of concept recognition.
+
+This note does not report comparative model results. A model comparison should identify the
+evaluated models and baselines, checkpoint versions, preprocessing, configuration, and any
+training-data overlap, and report Target Concept AUROC, Number of Implausible Concepts, and
+Margin@10 per tissue with the aggregation method stated. Results depend on the selected model
+and evaluation configuration and do not establish clinical validity.
+
 ## Limitations
 
 - **Label noise:** The labels are derived from automatically generated captions. Visible
@@ -114,3 +126,17 @@ This work was carried out by the Biomedical Imaging team at
 feedback and collaboration. If you have suggestions, questions, or observe
 unexpected behaviour, please open an issue on GitHub or contact us at
 [BioMedicalImaging@microsoft.com](mailto:BioMedicalImaging@microsoft.com).
+
+### Reporting issues and corrections
+
+For suspected annotation errors, linkage problems, or unexpected benchmark behavior, include
+the dataset and code versions, affected record or concept identifiers, reproduction steps,
+and supporting evidence where available. Do not include patient information, credentials,
+or restricted source data in public reports. Send potentially sensitive data-governance
+concerns to the contact email above; report security vulnerabilities privately using
+[SECURITY.md](SECURITY.md), not public GitHub issues.
+
+Reports will be assessed to determine whether documentation, code, or annotation corrections
+are warranted. Corrections that affect evaluation should identify the affected versions,
+describe their impact, and be recorded with the corresponding code or Hugging Face dataset
+update so users can distinguish results obtained before and after the change.
