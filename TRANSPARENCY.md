@@ -7,6 +7,12 @@ prediction** of pathology models: does a model assign high activation scores to 
 morphological concepts (e.g. "fibrosis", "mitoses", "necrosis") that are present in
 histopathology image patches, and low activation scores to concepts that are not?
 
+The benchmark annotations were generated using an LLM-assisted pipeline and were
+not annotated by pathologists.
+
+**Project paper:** [*Evaluating and Improving Concept Prediction Models for
+Histopathological Discovery*](https://arxiv.org/abs/2612.02224).
+
 The benchmark consists of:
 
 - **Benchmark annotations**, hosted on
@@ -50,6 +56,17 @@ drawing scientific conclusions.
   populations.
 - **Non-pathology domains.** The concept bank and annotations are specific to histopathology.
 
+- We do not recommend using HistoConceptBench in commercial or real-world applications without
+  further testing and development. It is being released for research purposes.
+- HistoConceptBench was not designed or evaluated for all possible downstream purposes.
+  Developers should consider its inherent limitations as they select use cases, and evaluate
+  and mitigate for accuracy, safety, and fairness concerns specific to each intended downstream use.
+- Without further testing and development, HistoConceptBench should not be used in highly
+  regulated domains where inaccurate outputs could suggest actions that lead to injury or
+  negatively impact an individual's legal, financial, or life opportunities.
+- We do not recommend using HistoConceptBench in the context of high-risk decision making
+  (e.g., in law enforcement, legal, finance, or healthcare).
+
 ## How to get started
 
 See the [README](README.md) for installation, data download, patch extraction, evaluating your
@@ -60,8 +77,8 @@ own model, and interpreting the results.
 The benchmark labels were generated automatically from the PathGen captions of the patches, by
 an NLP pipeline, text-embedding matching with PathGen-CLIP-L, and LLM-based verification and
 filtering (GPT-5.2), as described in the
-[dataset card](https://huggingface.co/datasets/microsoft/HistoConceptBench). They were not
-annotated by pathologists. The evaluation metrics are based on concept prediction scores
+[dataset card](https://huggingface.co/datasets/microsoft/HistoConceptBench).
+The evaluation metrics are based on concept prediction scores
 (AUROCs), which only depend on the ranking of a model's activation scores across patches.
 
 ### Model evaluation and results
@@ -78,6 +95,16 @@ and evaluation configuration and do not establish clinical validity.
 
 ## Limitations
 
+### Code
+
+The released code was developed for research purposes and designed and tested with
+English-language concept terminology. Use with other languages requires separate assessment.
+The released patch-extraction and evaluation code does not call LLMs; the LLM-assisted
+annotation pipeline ran separately during dataset creation. User-supplied model plugins
+may have different behavior and should be assessed independently.
+
+### Data
+
 - **Label noise:** The labels are derived from automatically generated captions. Visible
   features may be missing from captions (so negatives are not proof of absence), and caption
   statements, concept matches, and LLM judgments can be wrong. Results should be interpreted as
@@ -93,6 +120,18 @@ and evaluation configuration and do not establish clinical validity.
   concept prevalence.
 - **Concept prediction scores are proxies** for model behavior and do not constitute
   ground-truth explanations of biological mechanisms.
+- **Demographic bias:** Demographic representativeness and subgroup performance have not
+  been established. The use of de-identified source records does not establish that the
+  benchmark is representative or free of demographic bias. Users should evaluate accuracy,
+  safety, and fairness for their intended populations and use cases.
+
+### De-identified records
+
+The files include de-identified TCGA identifiers (patient, slide and file IDs) so users
+can retrieve source images and exclude benchmark patients from training. Do not use these
+identifiers, alone or combined with other data, to attempt to identify any individual.
+These identifiers can link to upstream records; de-identification is not a guarantee
+against re-identification.
 
 ## Best practices
 
@@ -104,6 +143,9 @@ and evaluation configuration and do not establish clinical validity.
   findings with qualified experts.
 - Obtain the TCGA images and PathGen data in compliance with their respective access conditions
   and data use policies.
+
+Users are responsible for ensuring that their use of HistoConceptBench complies with
+applicable data-protection requirements and organizational guidelines.
 
 ## LICENSE
 
