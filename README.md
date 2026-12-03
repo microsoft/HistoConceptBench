@@ -228,9 +228,9 @@ If you use HistoConceptBench, please cite:
 > Julius Hense, Daniel Coelho de Castro, Shruthi Bannur, Farnoush Rezaei Jafari, Daniel Shao,
 > Eric Zimmermann, Kristen Severson, Drew Williamson, Stephanie Hyland, Tristan Lazard, Kenza
 > Bouzid. [*Evaluating and Improving Concept Prediction Models for Histopathological Discovery*](https://arxiv.org/abs/2612.02224).
-> NeurIPS 2026 Workshop XAI4Science: Knowledge Discovery and Trust through Interpretable
-> NeurIPS 2026 Workshop AIDaR: AI Data Readiness for Scientific Discovery
-> Foundation Models, 2026.
+> NeurIPS 2026 workshops:
+> XAI4Science: Knowledge Discovery and Trust through Interpretable Foundation Models;
+> AIDaR: AI Data Readiness for Scientific Discovery.
 
 ```bibtex
 @article{hense2026evaluating,
