@@ -10,8 +10,8 @@ histopathology image patches, and low activation scores to concepts that are not
 The benchmark annotations were generated using an LLM-assisted pipeline and were
 not annotated by pathologists.
 
-**Project paper:** *Evaluating and Improving Concept Prediction Models for
-Histopathological Discovery.* **TODO:** Add the paper link when available.
+**Project paper:** [*Evaluating and Improving Concept Prediction Models for
+Histopathological Discovery*](https://arxiv.org/abs/2612.02224).
 
 The benchmark consists of:
 
