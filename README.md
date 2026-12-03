@@ -232,7 +232,16 @@ If you use HistoConceptBench, please cite:
 > NeurIPS 2026 Workshop AIDaR: AI Data Readiness for Scientific Discovery
 > Foundation Models, 2026.
 
-**TODO: BibTeX.**
+```bibtex
+@article{hense2026evaluating,
+  title={Evaluating and Improving Concept Prediction Models for Histopathological Discovery},
+  author={Hense, Julius and Coelho de Castro, Daniel and Bannur, Shruthi and Rezaei Jafari, Farnoush and Shao, Daniel and Zimmermann, Eric and Severson, Kristen and Williamson, Drew and Hyland, Stephanie and Lazard, Tristan and Bouzid, Kenza},
+  journal={arXiv preprint arXiv:2612.02224},
+  year={2026},
+  doi={10.48550/arXiv.2612.02224},
+  url={https://arxiv.org/abs/2612.02224}
+}
+```
 
 The benchmark uses the histomorphological concept bank introduced in:
 
